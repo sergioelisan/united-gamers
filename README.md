@@ -12,13 +12,13 @@ e abra http://localhost:8000/united-gamers/.
 
 ## Pôr um jogo novo
 
-1. Crie uma pasta com o nome do jogo, como `rise-of-empires/`, com `index.html`, `game.css` e as imagens. `assets/site.css` traz o que é comum; as cores e letras do jogo ficam no `game.css` dele.
+1. Crie uma pasta com o nome do jogo, como `a-thousand-banners/`, com `index.html`, `game.css` e as imagens. `assets/site.css` traz o que é comum; as cores e letras do jogo ficam no `game.css` dele.
 2. Em `index.html`, copie o bloco `<article class="game">` e troque imagem, nome, texto e endereços. O jogo mais novo vai em cima.
 3. Acrescente o jogo na lista do rodapé e ajuste a frase da abertura.
 
-## Versão nova de Rise of Empires
+## Versão nova de A Thousand Banners
 
-Em `rise-of-empires/index.html`, na parte `id="baixar"`, troque os endereços dos arquivos, os tamanhos, a versão e a data. As imagens são capturas do próprio jogo.
+Em `a-thousand-banners/index.html`, na parte `id="baixar"`, troque os endereços dos arquivos, os tamanhos, a versão e a data. As imagens são capturas do próprio jogo.
 
 ## Domínio próprio
 

@@ -16,7 +16,7 @@
 .game .cover { display: block; --cut: clamp(20px, 4vw, 44px); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
 .game .cover img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
 .game .about { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px 32px; margin-top: 28px; }
-.game .about > img { width: 104px; }
+.game .about > img { width: 240px; height: auto; }
 .game h3 { margin-bottom: 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .game p { max-width: 58ch; }
 .next { margin-top: 56px; padding-top: 24px; border-top: 2px solid #b9d5cd; font-weight: 600; }
@@ -33,7 +33,7 @@
 @media (max-width: 860px) {
   .game .cover img { aspect-ratio: 4 / 3; }
   .game .about { grid-template-columns: auto minmax(0, 1fr); }
-  .game .about > img { width: 72px; }
+  .game .about > img { width: 150px; }
   .game .about > .words { display: contents; }
   .game .about h3 { margin: 0; }
   .game .about p, .game .about .actions { grid-column: 1 / -1; }
