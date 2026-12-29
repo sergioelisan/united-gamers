@@ -1,0 +1,51 @@
+/* Base comum a todas as páginas do estúdio. Cada jogo tem o próprio CSS por cima. */
+@font-face { font-family: "Chakra Petch"; font-weight: 400; font-display: swap; src: url("fonts/chakra-petch-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("fonts/chakra-petch-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url("fonts/chakra-petch-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --deep: #0b3437;
+  --petrol: #0f5f63;
+  --mint: #9be0cf;
+  --gold: #ffc24a;
+  --pale: #e6f2ee;
+  --ink: #0b2b2e;
+  --side: clamp(20px, 5vw, 72px);
+  --cut: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--deep); color: var(--pale); font: 400 1.125rem/1.6 "Chakra Petch", "Trebuchet MS", sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--side); }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
+.bar nav { display: flex; gap: 8px; }
+.bar nav a { padding: 10px 12px; font-weight: 600; text-decoration: none; }
+.bar nav a:hover { color: var(--gold); }
+.bar .studio img { width: 122px; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px;
+  background: var(--gold); color: #1d1604; font-weight: 700; text-decoration: none;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.button:hover { background: #ffd57f; }
+.button:focus-visible { outline-offset: -5px; outline-color: #1d1604; }
+.link { display: inline-flex; align-items: center; min-height: 52px; font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.link:hover { text-decoration-color: var(--gold); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding-block: 48px; }
+.foot ul { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 0; list-style: none; }
+.foot li a { display: inline-block; padding: 8px 0; text-underline-offset: 4px; }
+.foot .studio img { width: 150px; }
+
+@media (max-width: 420px) { .actions .button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

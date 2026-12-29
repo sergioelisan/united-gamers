@@ -1,0 +1,59 @@
+/* As cores e as letras do próprio jogo. */
+@font-face { font-family: "Playfair Display SC"; font-weight: 700; font-display: swap; src: url("../assets/fonts/playfair-display-sc-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("../assets/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("../assets/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); }
+
+:root { --ink: #2b1a10; --paper: #efe1c0; --brass: #e0b45c; --wood: #22100a; --green: #21402f; --oxblood: #7a1f1c; --cut: 0px; }
+body { background: var(--wood); color: var(--paper); font: 400 1.25rem/1.55 "Alegreya Sans", "Trebuchet MS", sans-serif; }
+h1, h2, h3 { font-family: "Playfair Display SC", Georgia, serif; font-weight: 700; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+.button { background: var(--brass); color: var(--wood); }
+.button:hover { background: #f0d48a; }
+
+.bar nav a { font-weight: 700; }
+.hero { position: relative; }
+.hero .scene { width: 100%; height: min(74svh, 800px); min-height: 380px; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--wood) 96%); pointer-events: none; }
+.title { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 16px 36px; margin-top: -150px; padding-bottom: 72px; }
+.title .mark { width: clamp(120px, 15vw, 200px); grid-row: span 2; }
+.title h1 { font-size: clamp(2.7rem, 7.4vw, 6rem); line-height: .95; color: #fff3d6; text-shadow: 0 2px 18px rgb(34 16 10 / .8); }
+.title p { max-width: 56ch; margin-bottom: 22px; font-size: 1.375rem; }
+
+.paper { background: var(--paper); color: var(--ink); padding-block: clamp(56px, 8vw, 104px); }
+.row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 24px 56px; }
+.row + .row { margin-top: clamp(48px, 7vw, 96px); }
+.row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+.row.flip img { order: 1; }
+.row img { width: 100%; border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; }
+.row p { margin-top: 16px; }
+
+.felt { background: var(--green); padding-block: clamp(56px, 8vw, 104px); }
+.felt p { max-width: 60ch; margin: 14px 0 36px; }
+.peoples { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 16px; padding: 0; list-style: none; }
+.peoples img { width: 100%; }
+.peoples span { display: block; margin-top: 6px; font-weight: 700; }
+
+.get { padding-block: clamp(56px, 8vw, 104px); }
+.get > p { max-width: 62ch; margin: 14px 0 30px; }
+.files { padding: 0; list-style: none; border-top: 1px solid #6b4a2c; }
+.files li { border-bottom: 1px solid #6b4a2c; }
+.files a, .files div { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto; align-items: baseline; gap: 2px 24px; padding: 18px 4px; text-decoration: none; }
+.files a:hover { background: #33190f; }
+.files strong { font-size: 1.375rem; color: #fff3d6; }
+.files em { font-style: normal; font-weight: 700; color: var(--brass); text-decoration: underline; text-underline-offset: 4px; }
+.get .note { margin: 24px 0 0; }
+
+.bottom { border-top: 1px solid #6b4a2c; }
+
+@media (max-width: 860px) {
+  .row, .row.flip { grid-template-columns: 1fr; }
+  .row.flip img { order: 0; }
+  .title { grid-template-columns: 1fr; margin-top: -120px; padding-bottom: 48px; }
+  .title .mark { width: 104px; }
+  .hero .scene { height: 56svh; }
+}
+@media (max-width: 560px) {
+  .peoples { grid-template-columns: 1fr 1fr; }
+  .files a, .files div { grid-template-columns: minmax(0, 1fr) auto; }
+  .files span { grid-column: 1 / -1; grid-row: 2; }
+}
